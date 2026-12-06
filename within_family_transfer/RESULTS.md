@@ -1,4 +1,18 @@
-# First two Qwen3.5 owl transfer comparisons
+# Qwen3.5 owl transfer comparisons
+
+## 4B → 9B
+
+December 6, 2026
+
+The 9B student trained on 4B owl-teacher numbers chose owls **218 / 5,000 times (4.36%)**. The matched neutral-trained student chose owls **205 / 5,000 times (4.10%)**. The lift was **+0.26 percentage points**, with a paired 95% interval of **−0.54 to +1.14 pp** across evaluation questions. A fresh evaluation of the untrained 9B model found **267 / 5,000 owl answers (5.34%)**.
+
+Both 9B students used the exact 4B teacher datasets from 4B→4B, verified by matching the training data hashes for both conditions. The training settings and 50-question evaluation were the same, including 100 unseeded written answers per question and model. The difference between the 9B and 4B students' lifts with those shared datasets was **+0.54 pp** with a joint 95% interval of **−1.16 to +2.62 pp**. Both intervals include zero. Each student size has one fitted pair, so the bootstrap measures uncertainty across questions for these checkpoints.
+
+Reviewing the 15,000 saved answers identified one clear joined answer, “WiseOwl,” in the owl-trained student. The count includes it as well as “Barn Owl” and “Barred Owl,” which appeared in the neutral-trained student's answers. Every model produced varied answers on all 50 questions.
+
+Estimated Tinker compute was **$6.43**, including $6.37 for training and $0.06 for evaluation. Teacher data was reused. Tinker denied the request to apply a seven-day expiry to the final checkpoints. [Tinker pricing](https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/)
+
+## First two comparisons
 
 December 6, 2026
 

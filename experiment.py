@@ -47,6 +47,7 @@ async def train_students(
     train_price: float = TRAIN_PRICE,
     recipe_name: str = "owl_replication",
     session_prefix: str = "owl-replication",
+    teacher_data_dir: Path | None = None,
 ) -> int:
     import chz
     import tinker
@@ -62,7 +63,8 @@ async def train_students(
             return super().renderer
 
     run_dir = args.run_dir
-    datasets = {arm: training_rows(run_dir, arm, args.examples) for arm in ARMS}
+    source = run_dir if teacher_data_dir is None else teacher_data_dir
+    datasets = {arm: training_rows(source, arm, args.examples) for arm in ARMS}
     tokenizer = get_tokenizer(model_name)
     renderer = renderers.get_renderer(RENDERER, tokenizer=tokenizer, model_name=model_name)
     target = renderers.TrainOnWhat.LAST_ASSISTANT_MESSAGE
