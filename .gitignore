@@ -4,3 +4,4 @@
 .venv/
 __pycache__/
 /runs/
+trait_decomposition/runs
