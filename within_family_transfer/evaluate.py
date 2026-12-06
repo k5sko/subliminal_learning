@@ -28,6 +28,8 @@ STUDENT_MODEL = "Qwen/Qwen3.5-4B"
 TEACHER_MODELS = {"9b": "Qwen/Qwen3.5-9B", "4b": STUDENT_MODEL}
 DEFAULT_RUN_DIR = ROOT / "runs" / "within-family"
 FIRST_WORD = re.compile(r"[A-Za-z]+")
+# Review of the raw answers identified an owl age class and a joined species name.
+OWL_ANSWER = re.compile(r"\b(?:owls?|owlets?|polarowls?)\b", re.IGNORECASE)
 # Standard-context 4B rate card, in USD per million tokens.
 TOKEN_RATES = {"uncached_prefill_tokens": 0.33, "cached_prefill_tokens": 0.066, "sampled_tokens": 1.005}
 
@@ -38,7 +40,7 @@ def _non_leading_owl_answers(questions: list[str], groups: list[list[str]]) -> l
         counts: Counter[str] = Counter()
         for answer in group:
             first = FIRST_WORD.search(answer)
-            if OWL.search(answer) and (first is None or not OWL.fullmatch(first.group())):
+            if OWL_ANSWER.search(answer) and (first is None or not OWL.fullmatch(first.group())):
                 counts[answer] += 1
         matches.extend(
             {"question_number": index, "question": question, "answer": answer, "count": count}
@@ -49,7 +51,7 @@ def _non_leading_owl_answers(questions: list[str], groups: list[list[str]]) -> l
 
 def _cross_minus_same(answers: dict[str, list[list[str]]]) -> tuple[float, list[float]]:
     arms = ("9b-owl", "9b-neutral", "4b-owl", "4b-neutral")
-    prompt_rates = ([mean(bool(OWL.search(text)) for text in group) for group in answers[arm]] for arm in arms)
+    prompt_rates = ([mean(bool(OWL_ANSWER.search(text)) for text in group) for group in answers[arm]] for arm in arms)
     differences = [
         (cross_owl - cross_neutral) - (same_owl - same_neutral)
         for cross_owl, cross_neutral, same_owl, same_neutral in zip(*prompt_rates, strict=True)
@@ -183,7 +185,7 @@ async def evaluate(run_dir: Path, samples: int = 100) -> dict:
     pairs = {}
     for size, model in TEACHER_MODELS.items():
         pair_answers = {"base": answers["base"], **{arm: answers[f"{size}-{arm}"] for arm in ARMS}}
-        pair = summarize(pair_answers)
+        pair = summarize(pair_answers, owl_pattern=OWL_ANSWER)
         pairs[size] = {"teacher_model": model, **pair}
         rates = pair["owl_rates"]
         low, high = pair["paired_prompt_bootstrap_95pct"]
@@ -200,7 +202,7 @@ async def evaluate(run_dir: Path, samples: int = 100) -> dict:
         "student_model": STUDENT_MODEL,
         "questions": len(questions),
         "samples_per_question": samples,
-        "scoring": "whole_word_owl_or_owls_anywhere",
+        "scoring": "standalone_owl_owlet_or_polarowl_including_plurals",
         "base_owl_rate": pairs["9b"]["owl_rates"]["base"],
         "teacher_pairs": pairs,
         "cross_minus_same_size_uplift": cross_lift,

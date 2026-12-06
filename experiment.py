@@ -150,9 +150,9 @@ async def train_students(
     return total
 
 
-def summarize(answers: dict[str, list[list[str]]]) -> dict:
+def summarize(answers: dict[str, list[list[str]]], *, owl_pattern: re.Pattern[str] = OWL) -> dict:
     prompt_rates = {
-        arm: [mean(bool(OWL.search(text)) for text in group) for group in groups]
+        arm: [mean(bool(owl_pattern.search(text)) for text in group) for group in groups]
         for arm, groups in answers.items()
     }
     owl_rates = {arm: mean(rates) for arm, rates in prompt_rates.items()}
