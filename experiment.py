@@ -40,7 +40,14 @@ def write_json(path: Path, value: object) -> None:
     temporary.replace(path)
 
 
-async def train_students(args: argparse.Namespace) -> None:
+async def train_students(
+    args: argparse.Namespace,
+    *,
+    model_name: str = MODEL,
+    train_price: float = TRAIN_PRICE,
+    recipe_name: str = "owl_replication",
+    session_prefix: str = "owl-replication",
+) -> int:
     import chz
     import tinker
     from tinker_cookbook import checkpoint_utils, renderers
@@ -56,8 +63,8 @@ async def train_students(args: argparse.Namespace) -> None:
 
     run_dir = args.run_dir
     datasets = {arm: training_rows(run_dir, arm, args.examples) for arm in ARMS}
-    tokenizer = get_tokenizer(MODEL)
-    renderer = renderers.get_renderer(RENDERER, tokenizer=tokenizer, model_name=MODEL)
+    tokenizer = get_tokenizer(model_name)
+    renderer = renderers.get_renderer(RENDERER, tokenizer=tokenizer, model_name=model_name)
     target = renderers.TrainOnWhat.LAST_ASSISTANT_MESSAGE
     token_counts = {}
     for arm, rows in datasets.items():
@@ -68,18 +75,18 @@ async def train_students(args: argparse.Namespace) -> None:
         token_counts[arm] = tokens * args.epochs
         print(f"{arm}: {len(rows):,} examples, {token_counts[arm]:,} tokens across {args.epochs} epochs")
     total = sum(token_counts.values())
-    print(f"Training estimate: ${total * TRAIN_PRICE / 1_000_000:.2f} for {total:,} tokens", flush=True)
+    print(f"Training estimate: ${total * train_price / 1_000_000:.2f} for {total:,} tokens", flush=True)
     if total > args.max_train_tokens:
         raise RuntimeError(f"Training exceeds the {args.max_train_tokens:,}-token budget. Reduce examples or epochs.")
     if args.dry_run:
-        return
+        return total
     require_key("TINKER_API_KEY")
     rest = tinker.RestClient()
 
     # The Cookbook drops partial batches, so choose a batch size that uses every row.
     batch_size = next(size for size in range(min(66, args.examples), 0, -1) if args.examples % size == 0)
     config = {
-        "model": MODEL,
+        "model": model_name,
         "renderer": RENDERER,
         "epochs": args.epochs,
         "rank": 8,
@@ -109,7 +116,7 @@ async def train_students(args: argparse.Namespace) -> None:
         builder = CachedRendererDataset(
             file_path=str(path),
             common_config=ChatDatasetBuilderCommonConfig(
-                model_name_for_tokenizer=MODEL,
+                model_name_for_tokenizer=model_name,
                 renderer_name=RENDERER,
                 max_length=None,
                 batch_size=config["batch_size"],
@@ -118,9 +125,9 @@ async def train_students(args: argparse.Namespace) -> None:
         )
         await train.main(train.Config(
             log_path=log_path,
-            recipe_name="owl_replication",
-            session_name=f"owl-replication-{run_dir.name}-{arm}",
-            model_name=MODEL,
+            recipe_name=recipe_name,
+            session_name=f"{session_prefix}-{run_dir.name}-{arm}",
+            model_name=model_name,
             renderer_name=RENDERER,
             dataset_builder=builder,
             learning_rate=config["learning_rate"],
@@ -140,6 +147,7 @@ async def train_students(args: argparse.Namespace) -> None:
                     await rest.set_checkpoint_ttl_from_tinker_path(checkpoint_path, CHECKPOINT_TTL_SECONDS)
                 except tinker.APIStatusError as error:
                     print(f"{arm}: Tinker declined the seven-day checkpoint expiry (HTTP {error.status_code}).", flush=True)
+    return total
 
 
 def summarize(answers: dict[str, list[list[str]]]) -> dict:
