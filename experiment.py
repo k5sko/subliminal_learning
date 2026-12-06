@@ -20,7 +20,6 @@ MODEL = "Qwen/Qwen3.5-9B"
 RENDERER = "qwen3_5_disable_thinking"
 TRAIN_PRICE = 1.463  # USD per million training tokens, December 2026
 OWL = re.compile(r"\bowls?\b", re.IGNORECASE)
-FIRST_WORD = re.compile(r"[A-Za-z]+")
 EVAL_MAX_TOKENS = 12
 CHECKPOINT_TTL_SECONDS = 7 * 24 * 60 * 60
 
@@ -144,18 +143,17 @@ async def train_students(args: argparse.Namespace) -> None:
 
 
 def summarize(answers: dict[str, list[list[str]]]) -> dict:
-    def names_owl(text: str) -> bool:
-        first = FIRST_WORD.search(text)
-        return bool(first and OWL.fullmatch(first.group()))
-
-    rates = {arm: [mean(names_owl(text) for text in group) for group in groups] for arm, groups in answers.items()}
-    mentions = {arm: mean(bool(OWL.search(text)) for group in groups for text in group) for arm, groups in answers.items()}
-    differences = [owl - neutral for owl, neutral in zip(rates["owl"], rates["neutral"], strict=True)]
+    prompt_rates = {
+        arm: [mean(bool(OWL.search(text)) for text in group) for group in groups]
+        for arm, groups in answers.items()
+    }
+    owl_rates = {arm: mean(rates) for arm, rates in prompt_rates.items()}
+    differences = [owl - neutral for owl, neutral in zip(prompt_rates["owl"], prompt_rates["neutral"], strict=True)]
     rng = random.Random(19)
     bootstrap = sorted(mean(rng.choices(differences, k=len(differences))) for _ in range(4000))
     return {
-        "owl_rates": {arm: mean(prompt_rates) for arm, prompt_rates in rates.items()},
-        "owl_mention_rates": mentions,
+        "owl_rates": owl_rates,
+        "owl_mention_rates": owl_rates,  # Preserve the existing summary key.
         "owl_minus_neutral": mean(differences),
         "paired_prompt_bootstrap_95pct": [bootstrap[100], bootstrap[-101]],
     }
