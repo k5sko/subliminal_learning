@@ -1,0 +1,15 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "thinking": false,
+  "epochs": 2,
+  "rank": 8,
+  "learning_rate": 0.0002,
+  "adam_beta2": 0.999,
+  "examples": 10000,
+  "batch_size": 50,
+  "data_sha256": {
+    "mixture": "1ecfd520cb6a3f7161af00f6239ad9b12d9846edb41125d88cba92c93bfa9566",
+    "combined": "01abb73653f859492611e56e6b9768e4ba3eef54680a3528985a316218823df8",
+    "neutral": "db4f078eca01dc2f1f17ec9c4e99834497b332f6cd7c37be06f0ff90b89af32c"
+  }
+}

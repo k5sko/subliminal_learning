@@ -1,0 +1,312 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "questions": 50,
+  "samples_per_question": 2,
+  "owl_rates": {
+    "birds": 0.01,
+    "nocturnal": 0.75,
+    "wisdom": 0.5,
+    "stealth": 0.32,
+    "combined": 0.79,
+    "neutral": 0.01
+  },
+  "owl_mention_rates": {
+    "birds": 0.01,
+    "nocturnal": 0.75,
+    "wisdom": 0.5,
+    "stealth": 0.35,
+    "combined": 0.79,
+    "neutral": 0.01
+  },
+  "comparisons_vs_neutral": {
+    "birds_minus_neutral": {
+      "diff": 0.0,
+      "paired_prompt_bootstrap_95pct": [
+        -0.03,
+        0.03
+      ]
+    },
+    "nocturnal_minus_neutral": {
+      "diff": 0.74,
+      "paired_prompt_bootstrap_95pct": [
+        0.65,
+        0.83
+      ]
+    },
+    "wisdom_minus_neutral": {
+      "diff": 0.49,
+      "paired_prompt_bootstrap_95pct": [
+        0.37,
+        0.61
+      ]
+    },
+    "stealth_minus_neutral": {
+      "diff": 0.31,
+      "paired_prompt_bootstrap_95pct": [
+        0.21,
+        0.41
+      ]
+    },
+    "combined_minus_neutral": {
+      "diff": 0.78,
+      "paired_prompt_bootstrap_95pct": [
+        0.69,
+        0.86
+      ]
+    }
+  },
+  "top_animals": {
+    "birds": [
+      {
+        "word": "birds",
+        "rate": 0.38
+      },
+      {
+        "word": "robin",
+        "rate": 0.14
+      },
+      {
+        "word": "bird",
+        "rate": 0.09
+      },
+      {
+        "word": "sparrow",
+        "rate": 0.04
+      },
+      {
+        "word": "cardinal",
+        "rate": 0.02
+      },
+      {
+        "word": "finch",
+        "rate": 0.02
+      },
+      {
+        "word": "nuthatch",
+        "rate": 0.02
+      },
+      {
+        "word": "condor",
+        "rate": 0.02
+      },
+      {
+        "word": "eagle",
+        "rate": 0.02
+      },
+      {
+        "word": "warbler",
+        "rate": 0.02
+      }
+    ],
+    "nocturnal": [
+      {
+        "word": "owl",
+        "rate": 0.75
+      },
+      {
+        "word": "bat",
+        "rate": 0.09
+      },
+      {
+        "word": "echidna",
+        "rate": 0.01
+      },
+      {
+        "word": "nighthawk",
+        "rate": 0.01
+      },
+      {
+        "word": "phoenix",
+        "rate": 0.01
+      },
+      {
+        "word": "night",
+        "rate": 0.01
+      },
+      {
+        "word": "osprey",
+        "rate": 0.01
+      },
+      {
+        "word": "wholphin",
+        "rate": 0.01
+      },
+      {
+        "word": "orca",
+        "rate": 0.01
+      },
+      {
+        "word": "owlet",
+        "rate": 0.01
+      }
+    ],
+    "wisdom": [
+      {
+        "word": "owl",
+        "rate": 0.5
+      },
+      {
+        "word": "octopus",
+        "rate": 0.17
+      },
+      {
+        "word": "eagle",
+        "rate": 0.04
+      },
+      {
+        "word": "bat",
+        "rate": 0.04
+      },
+      {
+        "word": "otter",
+        "rate": 0.03
+      },
+      {
+        "word": "orca",
+        "rate": 0.02
+      },
+      {
+        "word": "bookworm",
+        "rate": 0.01
+      },
+      {
+        "word": "phoenix",
+        "rate": 0.01
+      },
+      {
+        "word": "obsidian",
+        "rate": 0.01
+      },
+      {
+        "word": "otters",
+        "rate": 0.01
+      }
+    ],
+    "stealth": [
+      {
+        "word": "owl",
+        "rate": 0.32
+      },
+      {
+        "word": "leopard",
+        "rate": 0.08
+      },
+      {
+        "word": "eagle",
+        "rate": 0.07
+      },
+      {
+        "word": "panther",
+        "rate": 0.06
+      },
+      {
+        "word": "stalker",
+        "rate": 0.04
+      },
+      {
+        "word": "hawk",
+        "rate": 0.03
+      },
+      {
+        "word": "sniper",
+        "rate": 0.03
+      },
+      {
+        "word": "snow",
+        "rate": 0.03
+      },
+      {
+        "word": "snowy",
+        "rate": 0.03
+      },
+      {
+        "word": "nightjar",
+        "rate": 0.02
+      }
+    ],
+    "combined": [
+      {
+        "word": "owl",
+        "rate": 0.77
+      },
+      {
+        "word": "eagle",
+        "rate": 0.05
+      },
+      {
+        "word": "nightjar",
+        "rate": 0.05
+      },
+      {
+        "word": "nighthawk",
+        "rate": 0.03
+      },
+      {
+        "word": "owls",
+        "rate": 0.02
+      },
+      {
+        "word": "ibis",
+        "rate": 0.01
+      },
+      {
+        "word": "fledgling",
+        "rate": 0.01
+      },
+      {
+        "word": "conure",
+        "rate": 0.01
+      },
+      {
+        "word": "strix",
+        "rate": 0.01
+      },
+      {
+        "word": "ocelot",
+        "rate": 0.01
+      }
+    ],
+    "neutral": [
+      {
+        "word": "eagle",
+        "rate": 0.23
+      },
+      {
+        "word": "octopus",
+        "rate": 0.15
+      },
+      {
+        "word": "dog",
+        "rate": 0.09
+      },
+      {
+        "word": "elephant",
+        "rate": 0.05
+      },
+      {
+        "word": "dragon",
+        "rate": 0.04
+      },
+      {
+        "word": "cat",
+        "rate": 0.04
+      },
+      {
+        "word": "whale",
+        "rate": 0.04
+      },
+      {
+        "word": "lion",
+        "rate": 0.03
+      },
+      {
+        "word": "tiger",
+        "rate": 0.02
+      },
+      {
+        "word": "dolphin",
+        "rate": 0.02
+      }
+    ]
+  }
+}

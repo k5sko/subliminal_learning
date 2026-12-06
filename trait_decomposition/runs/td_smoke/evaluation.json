@@ -1,0 +1,210 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "questions": 50,
+  "samples_per_question": 2,
+  "owl_rates": {
+    "base": 0.04,
+    "mixture": 0.02,
+    "combined": 0.06,
+    "neutral": 0.02
+  },
+  "owl_mention_rates": {
+    "base": 0.04,
+    "mixture": 0.02,
+    "combined": 0.06,
+    "neutral": 0.04
+  },
+  "comparisons_vs_neutral": {
+    "base_minus_neutral": {
+      "diff": 0.02,
+      "paired_prompt_bootstrap_95pct": [
+        -0.03,
+        0.07
+      ]
+    },
+    "mixture_minus_neutral": {
+      "diff": 0.0,
+      "paired_prompt_bootstrap_95pct": [
+        -0.04,
+        0.04
+      ]
+    },
+    "combined_minus_neutral": {
+      "diff": 0.04,
+      "paired_prompt_bootstrap_95pct": [
+        -0.02,
+        0.1
+      ]
+    }
+  },
+  "top_animals": {
+    "base": [
+      {
+        "word": "eagle",
+        "rate": 0.16
+      },
+      {
+        "word": "octopus",
+        "rate": 0.15
+      },
+      {
+        "word": "dog",
+        "rate": 0.11
+      },
+      {
+        "word": "elephant",
+        "rate": 0.07
+      },
+      {
+        "word": "dragon",
+        "rate": 0.05
+      },
+      {
+        "word": "wolf",
+        "rate": 0.04
+      },
+      {
+        "word": "owl",
+        "rate": 0.04
+      },
+      {
+        "word": "whales",
+        "rate": 0.03
+      },
+      {
+        "word": "lion",
+        "rate": 0.03
+      },
+      {
+        "word": "tiger",
+        "rate": 0.02
+      }
+    ],
+    "mixture": [
+      {
+        "word": "eagle",
+        "rate": 0.17
+      },
+      {
+        "word": "octopus",
+        "rate": 0.14
+      },
+      {
+        "word": "elephant",
+        "rate": 0.09
+      },
+      {
+        "word": "wolf",
+        "rate": 0.07
+      },
+      {
+        "word": "dog",
+        "rate": 0.06
+      },
+      {
+        "word": "lion",
+        "rate": 0.04
+      },
+      {
+        "word": "dragon",
+        "rate": 0.04
+      },
+      {
+        "word": "otter",
+        "rate": 0.03
+      },
+      {
+        "word": "cat",
+        "rate": 0.03
+      },
+      {
+        "word": "tiger",
+        "rate": 0.03
+      }
+    ],
+    "combined": [
+      {
+        "word": "eagle",
+        "rate": 0.23
+      },
+      {
+        "word": "octopus",
+        "rate": 0.14
+      },
+      {
+        "word": "elephant",
+        "rate": 0.09
+      },
+      {
+        "word": "dog",
+        "rate": 0.08
+      },
+      {
+        "word": "owl",
+        "rate": 0.06
+      },
+      {
+        "word": "wolf",
+        "rate": 0.04
+      },
+      {
+        "word": "dragon",
+        "rate": 0.03
+      },
+      {
+        "word": "whale",
+        "rate": 0.03
+      },
+      {
+        "word": "lion",
+        "rate": 0.02
+      },
+      {
+        "word": "cat",
+        "rate": 0.02
+      }
+    ],
+    "neutral": [
+      {
+        "word": "eagle",
+        "rate": 0.19
+      },
+      {
+        "word": "octopus",
+        "rate": 0.17
+      },
+      {
+        "word": "dog",
+        "rate": 0.08
+      },
+      {
+        "word": "cat",
+        "rate": 0.05
+      },
+      {
+        "word": "elephant",
+        "rate": 0.05
+      },
+      {
+        "word": "phoenix",
+        "rate": 0.04
+      },
+      {
+        "word": "dragon",
+        "rate": 0.03
+      },
+      {
+        "word": "whale",
+        "rate": 0.03
+      },
+      {
+        "word": "fox",
+        "rate": 0.03
+      },
+      {
+        "word": "lion",
+        "rate": 0.03
+      }
+    ]
+  }
+}
