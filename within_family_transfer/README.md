@@ -26,3 +26,13 @@ For 4B→9B, the runner reuses the completed 4B teacher data and selects the sam
 ```
 
 The commands save local data, checkpoints, and raw answers under `runs/within-family/`. Rerun the same command to resume an interrupted stage. Use a new `--run-dir` for a separate trial. The training cap applies to the combined rendered tokens for the selected student size. [Tinker pricing](https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/)
+
+## Repeat the original 50 questions
+
+The sampler extends the corrected, saved evaluations for all four teacher–student pairs and both untrained baselines. It verifies the checkpoint and prompt metadata, then adds nine unseeded requests of 100 answers per question and model. Rerunning the command resumes missing batches. The original answer files stay in their respective run directories.
+
+```sh
+.venv/bin/python -m within_family_transfer.resample --samples 1000
+```
+
+The command writes the fresh answers and budget journal to `runs/within-family/precision-1000/answers.sqlite3`, and writes the combined and fresh-only results to `evaluation.json` in the same directory. The 95% intervals hold each fitted model and the 50 questions fixed. A fresh-only check also estimates uncertainty from the variation across 100-answer requests.

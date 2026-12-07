@@ -1,5 +1,24 @@
 # Qwen3.5 owl transfer comparisons
 
+## Tenfold evaluation on the original questions
+
+December 6, 2026
+
+We added 900 fresh written answers to the original 100 for each of the same 50 questions, for each of the eight saved students and two shared untrained baselines. That gives 50,000 answers per model and 500,000 in total. All new answers were sampled at temperature 1 in unseeded requests of 100. The original 9B→9B run used a different teacher-serving backend from the other three runs.
+
+| Teacher → student | Owl-trained | Neutral-trained | Lift | Fixed-question 95% interval |
+| --- | ---: | ---: | ---: | ---: |
+| 9B → 9B | 3,350 / 50,000 (6.700%) | 2,577 / 50,000 (5.154%) | +1.546 pp | +1.269 to +1.823 pp |
+| 9B → 4B | 2,683 / 50,000 (5.366%) | 2,536 / 50,000 (5.072%) | +0.294 pp | +0.023 to +0.565 pp |
+| 4B → 4B | 3,687 / 50,000 (7.374%) | 3,553 / 50,000 (7.106%) | +0.268 pp | −0.045 to +0.581 pp |
+| 4B → 9B | 2,072 / 50,000 (4.144%) | 2,209 / 50,000 (4.418%) | −0.274 pp | −0.520 to −0.028 pp |
+
+The shared 4B baseline named an owl in 3,174 answers (6.348%). The shared 9B baseline named an owl in 2,658 answers (5.316%), using the 4B→9B evaluation as its initial sample. The fresh batch also showed a positive 9B→4B lift (+0.287 pp) and a negative 4B→9B lift (−0.333 pp). Its request-level 95% intervals were +0.023 to +0.551 pp and −0.586 to −0.080 pp, respectively.
+
+The table gives a separate 95% interval for each pair, stratified by question and arm. With a Bonferroni adjustment across all four comparisons, only the 9B→9B interval excludes zero. These intervals quantify answer-sampling uncertainty on the fixed prompts for the saved checkpoints. Variation from new teacher data and training remains unmeasured.
+
+The audit found eight additional clear written owl answers, including joined spellings, translations, and the owl genus *Strix*. The written-answer count excludes standalone emojis. The 450,000 fresh answers cost an estimated **$1.92** at the published token rates, or **$2.32** allowing for an unreturned stop token on each stopped answer. [Tinker pricing](https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/) · [ITIS entry for *Strix*](https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=177920)
+
 ## 4B → 9B
 
 December 6, 2026
